@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Индексация взысканной суммы — РФ</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <meta name="description" content="Калькулятор индексации взысканных сумм по решениям судов РФ на основе ИПЦ (Росстат)">
+</head>
+<body>
+  <header class="container">
+    <h1>Калькулятор индексации взысканной суммы</h1>
+    <p class="muted">На основе индекса потребительских цен (ИПЦ, Росстат)</p>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <h2>Входные данные</h2>
+      <form id="form">
+        <div class="field">
+          <label for="amount">Сумма взыскания (₽)</label>
+          <input id="amount" name="amount" type="number" step="0.01" min="0" placeholder="100000" required />
+        </div>
+        <div class="field">
+          <label for="dateFrom">Дата начала индексации</label>
+          <input id="dateFrom" name="dateFrom" type="date" required />
+        </div>
+        <div class="field">
+          <label for="dateTo">Дата окончания индексации</label>
+          <input id="dateTo" name="dateTo" type="date" required />
+        </div>
+        <div class="field">
+          <label for="method">Метод расчёта</label>
+          <select id="method" name="method">
+            <option value="per_day">Пропорционально дням в месяце</option>
+            <option value="per_month">Помесячно (полный месяц)</option>
+          </select>
+        </div>
+        <details class="field">
+          <summary>Данные ИПЦ</summary>
+          <div class="inline">
+            <button id="loadBuiltin" type="button">Загрузить встроенные</button>
+            <label class="file">
+              <input id="fileInput" type="file" accept=".json,.csv" />
+              <span>Загрузить файл (.json/.csv)</span>
+            </label>
+          </div>
+          <p class="muted small" id="ipcMeta"></p>
+        </details>
+
+        <div class="actions">
+          <button type="submit">Рассчитать</button>
+          <button type="reset" class="secondary" id="resetBtn">Сброс</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Итог</h2>
+      <div id="summary" class="summary"></div>
+      <div class="actions">
+        <button id="exportCsv" class="secondary" disabled>Экспорт CSV</button>
+      </div>
+    </section>
+
+    <section class="card full">
+      <h2>Помесячная разбивка</h2>
+      <div class="table-wrap">
+        <table id="details">
+          <thead>
+            <tr>
+              <th>Период</th>
+              <th>ИПЦ, %</th>
+              <th>Дней в мес.</th>
+              <th>Дней учтено</th>
+              <th>Коэффициент</th>
+              <th>Сумма индексации</th>
+              <th>Сумма на конец</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container muted small">
+    Данные ИПЦ: Росстат. Этот инструмент не является юридической консультацией.
+  </footer>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
