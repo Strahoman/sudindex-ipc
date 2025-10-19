@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Индексация суммы по решению суда (ИПЦ, РФ)</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container">
+        <h1>Индексация суммы по решению суда</h1>
+        <p class="subtitle">Расчёт по официальному ИПЦ (Росстат) помесячно, с учётом частичных месяцев</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card" aria-labelledby="calc-form-title">
+        <h2 id="calc-form-title">Параметры расчёта</h2>
+        <form id="calcForm" novalidate>
+          <div class="grid grid-2">
+            <label class="form-field">
+              <span class="label">Сумма к индексации, ₽</span>
+              <input id="amount" name="amount" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Напр., 100000" value="100000" required />
+              <small class="hint">Укажите исходную присуждённую сумму</small>
+            </label>
+
+            <label class="form-field">
+              <span class="label">Дата начала периода</span>
+              <input id="startDate" name="startDate" type="date" required />
+              <small class="hint">Напр., дата вступления в силу решения</small>
+            </label>
+
+            <label class="form-field">
+              <span class="label">Дата окончания периода</span>
+              <input id="endDate" name="endDate" type="date" required />
+              <small class="hint">Напр., дата фактического исполнения/расчёта</small>
+            </label>
+
+            <fieldset class="form-field">
+              <legend class="label">Частичные месяцы</legend>
+              <label class="radio">
+                <input type="radio" name="partialMethod" value="linear" checked />
+                <span>Линейно по дням</span>
+              </label>
+              <label class="radio">
+                <input type="radio" name="partialMethod" value="exp" />
+                <span>Показательно (корень степени дней)</span>
+              </label>
+              <small class="hint">Как применять месячный индекс, если учитывается не весь месяц</small>
+            </fieldset>
+          </div>
+
+          <div class="actions">
+            <button id="calcBtn" type="submit" class="btn primary">Рассчитать</button>
+            <button id="resetBtn" type="button" class="btn">Очистить</button>
+            <button id="printBtn" type="button" class="btn">Печать</button>
+            <button id="csvBtn" type="button" class="btn">Экспорт CSV</button>
+          </div>
+
+          <div id="ipcMeta" class="meta">
+            <span>Источник ИПЦ: <a href="https://rosstat.gov.ru" target="_blank" rel="noopener noreferrer">Росстат</a></span>
+            <span>Последнее обновление: <strong id="ipcGenerated">—</strong></span>
+            <span>Последний доступный период: <strong id="ipcLastPeriod">—</strong></span>
+          </div>
+
+          <div id="errorBox" class="alert" hidden role="alert"></div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="result-title">
+        <h2 id="result-title">Результаты</h2>
+        <div class="summary">
+          <div class="kpi">
+            <div class="kpi-label">Коэффициент индексации</div>
+            <div id="kCoef" class="kpi-value">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Индексированная сумма</div>
+            <div id="kTotal" class="kpi-value">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Прирост</div>
+            <div id="kDelta" class="kpi-value">—</div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="table" id="resultsTable">
+            <thead>
+              <tr>
+                <th>Период</th>
+                <th>Дней учтено</th>
+                <th>Дней в мес.</th>
+                <th>ИПЦ, %</th>
+                <th>Коэфф.</th>
+                <th>Накопл. коэфф.</th>
+                <th>Примечание</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody">
+              <tr class="empty"><td colspan="7">Заполните форму и нажмите «Рассчитать»</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="help-title">
+        <h2 id="help-title">Справка</h2>
+        <p>
+          Индексация рассчитывается помесячно по официальному индексу потребительских цен (ИПЦ):
+          полные месяцы умножаются на месячный коэффициент \(I_m/100\), частичные — пропорционально
+          доле дней (линейно) или как корень степени доли дней (показательно).
+        </p>
+        <p class="note">Результат расчёта носит справочный характер и не является юридической консультацией.</p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container">
+        <span>© 2025</span>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
